@@ -26,14 +26,14 @@ st.set_page_config(
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
-DATA_DIR = PROJECT_DIR / "data" / "processed"
+DATA_DIR = PROJECT_DIR / "data" / "processed_public"
 
 FILES = {
-    "overview": DATA_DIR / "handset_summary.csv",
-    "customer": DATA_DIR / "customer_summary.csv",
-    "engagement": DATA_DIR / "customer_engagement_clustered.csv",
-    "experience": DATA_DIR / "customer_experience.csv",
-    "satisfaction": DATA_DIR / "final_customer_satisfaction.csv"
+    "overview": DATA_DIR / "handset_summary (1).csv",
+    "customer": DATA_DIR / "customer_summary (1).csv",
+    "engagement": DATA_DIR / "customer_engagement_clustered (1).csv",
+    "experience": DATA_DIR / "customer_experience (1).csv",
+    "satisfaction": DATA_DIR / "final_customer_satisfaction (1).csv"
 }
 
 
