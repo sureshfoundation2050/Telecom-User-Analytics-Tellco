@@ -29,7 +29,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data" / "processed"
 
 FILES = {
-    "overview": DATA_DIR / "telecom_cleaned.csv",
+    "overview": DATA_DIR / "handset_summary.csv",
     "customer": DATA_DIR / "customer_summary.csv",
     "engagement": DATA_DIR / "customer_engagement_clustered.csv",
     "experience": DATA_DIR / "customer_experience.csv",
@@ -285,10 +285,9 @@ elif page == "User Overview":
         if telecom_df is not None:
 
             top_handsets = (
-                telecom_df["Handset Type"]
-                .fillna("Unknown")
-                .replace("undefined", "Unknown")
-                .value_counts()
+                telecom_df.groupby("Handset Type")["count"]
+                .sum()
+                .sort_values(ascending=False)
                 .head(10)
             )
 
@@ -300,10 +299,10 @@ elif page == "User Overview":
             st.subheader("Top 3 Manufacturers")
 
             manufacturers = (
-                telecom_df["Handset Manufacturer"]
-                .fillna("Unknown")
-                .replace("undefined", "Unknown")
-                .value_counts()
+                telecom_df.groupby("Handset Manufacturer")["count"]
+                .sum()
+                .sort_values(ascending=False)
+                .head(3)
             )
 
             manufacturers = manufacturers[
