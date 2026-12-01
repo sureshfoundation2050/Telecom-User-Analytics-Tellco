@@ -285,9 +285,8 @@ elif page == "User Overview":
         if telecom_df is not None:
 
             top_handsets = (
-                telecom_df.groupby("Handset Type")["count"]
-                .sum()
-                .sort_values(ascending=False)
+                telecom_df.groupby("Handset Type")
+                .value_counts()
                 .head(10)
             )
 
